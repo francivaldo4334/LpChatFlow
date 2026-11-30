@@ -249,17 +249,22 @@
     }
 
     .screen {
-      background: rgb(248, 250, 252);
+      position: relative;
+      background: rgb(15, 23, 42);
       border-radius: 30px;
-      min-height: 410px;
+      aspect-ratio: 9 / 19.5;
+      min-height: 480px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .statusbar {
-      background: rgb(255, 255, 255);
-      padding: 8px 18px 2px;
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 8px 18px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -289,166 +294,34 @@
 
     .status-icons { display: flex; align-items: center; gap: 4px; transform: scale(0.88); }
 
-    .screen header {
-      background: rgb(255, 255, 255);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 14px 10px;
-      border-bottom: 1px solid var(--line);
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .screen header .avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--blue-soft);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .screen header .avatar svg { width: 18px; height: 18px; }
-
-    .screen header small {
-      display: flex;
-      align-items: center;
-      font-weight: 500;
-      color: rgb(22, 163, 74);
-      font-size: 0.68rem;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      background: rgb(34, 197, 94);
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 4px;
-    }
-
-    .chat-body {
+    .screen-video-wrap {
+      position: relative;
       flex: 1 1 0%;
-      padding: 12px 11px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: rgb(15, 23, 42);
+      overflow: hidden;
     }
 
-    .chat-day {
-      align-self: center;
-      font-size: 0.64rem;
-      font-weight: 600;
-      color: var(--subtle);
-      background: rgb(255, 255, 255);
-      border: 1px solid var(--line);
-      padding: 2px 9px;
-      border-radius: 999px;
+    .screen-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .msg {
-      max-width: 86%;
-      padding: 9px 12px 6px;
-      border-radius: 16px;
-      font-size: 0.82rem;
-      line-height: 1.4;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.35s, transform 0.35s;
-    }
-
-    .msg.show { opacity: 1; transform: none; }
-
-    .msg.bot {
-      background: rgb(255, 255, 255);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-bottom-left-radius: 4px;
-      align-self: flex-start;
-    }
-
-    .msg.me {
-      background: var(--blue);
-      color: rgb(255, 255, 255);
-      align-self: flex-end;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 3px;
-      font-size: 0.6rem;
-      margin-top: 2px;
-      opacity: 0.7;
-    }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--blue);
-    }
-
-    .chip.selected {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: rgb(255, 255, 255);
-    }
-
-    .msg.wa {
-      background: rgb(220, 252, 231);
-      border: 1px solid rgb(187, 247, 208);
-      color: rgb(20, 83, 45);
-      font-weight: 600;
-    }
-
-    .chat-footer {
-      background: rgb(255, 255, 255);
-      border-top: 1px solid var(--line);
-      padding: 8px 10px 6px;
-    }
-
-    .input-bar {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px 6px 4px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--subtle);
-    }
-
-    .send-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: rgb(255, 255, 255);
-      display: grid;
-      place-items: center;
+    .home-bar-wrap {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 5px 0 6px;
     }
 
     .home-bar {
       width: 88px;
       height: 3.5px;
-      background: rgba(15, 23, 42, 0.18);
+      background: rgba(15, 23, 42, 0.24);
       border-radius: 999px;
-      margin: 6px auto 1px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .msg { transition: none; opacity: 1; transform: none; }
+      margin: 0 auto;
     }
 
     .section-soft {
@@ -525,6 +398,89 @@
     .step.highlight { background: var(--blue-soft); border-color: rgba(11, 95, 255, 0.22); }
     .step.highlight .step-num { background: var(--blue); color: rgb(255, 255, 255); }
     .step p { margin: 10px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+    .tutorial-block {
+      margin-top: 40px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 40px);
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .tutorial-block {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .tutorial-copy h3 {
+      font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+      margin-bottom: 12px;
+    }
+
+    .tutorial-copy p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .tutorial-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .tutorial-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 500;
+    }
+
+    .tutorial-checklist li span.badge-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font: 700 0.75rem var(--display);
+      flex-shrink: 0;
+    }
+
+    .tutorial-player {
+      position: relative;
+      background: rgb(15, 23, 42);
+      border-radius: 34px;
+      padding: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: rgba(15, 23, 42, 0.16) 0 18px 36px -14px;
+      width: min(100%, 304px);
+      aspect-ratio: 9 / 19.5;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tutorial-player video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 26px;
+      display: block;
+      background: rgb(15, 23, 42);
+    }
 
     .benefits-grid { display: grid; gap: 20px; }
 
@@ -725,7 +681,7 @@
         </div>
 
         <div class="phone-wrap">
-          <div class="phone" role="img" aria-label="Simulação de conversa de triagem automática no Chatflow antes de encaminhar ao WhatsApp">
+          <div class="phone" aria-label="Demonstração em vídeo do atendimento automático no Chatflow">
             <div class="screen">
               <div class="statusbar" aria-hidden="true">
                 <span>9:41</span>
@@ -736,57 +692,15 @@
                 </div>
               </div>
 
-              <header>
-                <div class="avatar">
-                  <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#0B5FFF" d="M14 6h36a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H28L16 60l2-10.4A10 10 0 0 1 4 40V16A10 10 0 0 1 14 6z"></path><circle cx="23" cy="25" r="4" fill="#fff"></circle><circle cx="41" cy="25" r="4" fill="#fff"></circle><path d="M22 35c6 6 14 6 20 0" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"></path></svg>
-                </div>
-                <div>
-                  Chatflow • Triagem
-                  <small><span class="dot"></span>Online agora</small>
-                </div>
-              </header>
-
-              <div class="chat-body">
-                <span class="chat-day">Hoje</span>
-
-                <div class="msg bot show">
-                  Olá! 👋 Como posso ajudar você hoje?
-                  <span class="msg-meta">09:41</span>
-                </div>
-
-                <div class="msg me show">
-                  Quero saber mais sobre o serviço.
-                  <span class="msg-meta">09:41 ✓✓</span>
-                </div>
-
-                <div class="msg bot show">
-                  Ótimo! Qual é o seu interesse?
-                  <div class="chips">
-                    <span class="chip selected">Orçamento</span>
-                    <span class="chip">Dúvidas</span>
-                    <span class="chip">Agendar</span>
-                  </div>
-                  <span class="msg-meta">09:41</span>
-                </div>
-
-                <div class="msg me show">
-                  Orçamento
-                  <span class="msg-meta">09:42 ✓✓</span>
-                </div>
-
-                <div class="msg bot wa show">
-                  Perfeito! Encaminhando seu resumo pro WhatsApp… ↗
-                  <span class="msg-meta">09:42</span>
-                </div>
+              <div class="screen-video-wrap">
+                <!-- Substitua o src pelo caminho do vídeo do chat na prática -->
+                <video class="screen-video" autoplay loop muted playsinline controls preload="metadata">
+                  <source src="/videos/chat-na-pratica.mp4" type="video/mp4">
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
               </div>
 
-              <div class="chat-footer" aria-hidden="true">
-                <div class="input-bar">
-                  <span>Escolha uma opção acima…</span>
-                  <div class="send-btn">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                  </div>
-                </div>
+              <div class="home-bar-wrap" aria-hidden="true">
                 <div class="home-bar"></div>
               </div>
             </div>
@@ -846,6 +760,27 @@
             <h3>Receba o resumo no WhatsApp</h3>
             <p>O cliente é redirecionado para o seu WhatsApp com todas as respostas organizadas. Você entra apenas para fechar a venda.</p>
           </article>
+        </div>
+
+        <div class="tutorial-block">
+          <div class="tutorial-copy">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Tutorial passo a passo (2 min)</span>
+            <h3>Veja como criar e publicar seu chat em 2 minutos</h3>
+            <p>Acompanhe na prática desde o clique para entrar no aplicativo até o upload do fluxo e o atendimento funcionando.</p>
+            <ul class="tutorial-checklist">
+              <li><span class="badge-step">1</span> Entre no painel com sua conta Google</li>
+              <li><span class="badge-step">2</span> Gere seu fluxo com IA e faça o upload</li>
+              <li><span class="badge-step">3</span> Compartilhe o link e veja o chat atendendo</li>
+            </ul>
+            <a class="btn" href="https://chatflow.pontoagio.com.br">Criar meu fluxo agora</a>
+          </div>
+          <div class="tutorial-player">
+            <!-- Substitua o src pelo caminho do vídeo tutorial de 2 minutos -->
+            <video controls playsinline preload="metadata">
+              <source src="/videos/tutorial-criar-chat.mp4" type="video/mp4">
+              Seu navegador não suporta a reprodução de vídeo.
+            </video>
+          </div>
         </div>
       </div>
     </section>
