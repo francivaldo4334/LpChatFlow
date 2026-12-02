@@ -298,55 +298,60 @@
       pointer-events: none;
     }
 
-    .phone {
-      position: relative;
-      z-index: 1;
-      width: min(100%, 304px);
-      background: rgb(15, 23, 42);
-      border-radius: 38px;
-      padding: 9px;
-      box-shadow:
-        rgba(255, 255, 255, 0.14) 0 0 0 1px inset,
-        rgba(11, 95, 255, 0.14) 0 24px 54px -12px,
-        rgba(15, 23, 42, 0.2) 0 14px 28px -10px;
-    }
-
+.phone {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 304px;
+  background: rgb(15, 23, 42);
+  border-radius: 38px;
+  padding: 9px;
+  overflow: hidden;
+  box-shadow:
+    rgba(255, 255, 255, 0.14) 0 0 0 1px inset,
+    rgba(11, 95, 255, 0.14) 0 24px 54px -12px,
+    rgba(15, 23, 42, 0.2) 0 14px 28px -10px;
+}
     .screen {
-      position: relative;
-      background: rgb(15, 23, 42);
-      border-radius: 30px;
-      aspect-ratio: 9 / 19.5;
-      min-height: 480px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+  position: relative;
+  width: 100%;
+  background: rgb(15, 23, 42);
+  border-radius: 30px;
+  aspect-ratio: 9 / 19.5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Força o recorte do border-radius sobre vídeo e statusbar em qualquer navegador */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+   .statusbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink);
+}
 
-    .statusbar {
-      position: relative;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 8px 18px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .island {
-      width: 68px;
-      height: 18px;
-      background: rgb(15, 23, 42);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 6px;
-    }
-
+.island {
+  width: 64px;
+  height: 18px;
+  flex-shrink: 0;
+  background: rgb(15, 23, 42);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
     .island::after {
       content: "";
       width: 6px;
@@ -357,20 +362,22 @@
 
     .status-icons { display: flex; align-items: center; gap: 4px; transform: scale(0.88); }
 
-    .screen-video-wrap {
-      position: relative;
-      flex: 1 1 0%;
-      display: flex;
-      background: rgb(15, 23, 42);
-      overflow: hidden;
-    }
+   .screen-video-wrap {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  background: rgb(15, 23, 42);
+  overflow: hidden;
+}
 
-    .screen-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+.screen-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
     .home-bar-wrap {
       position: relative;
@@ -539,12 +546,15 @@
       overflow: hidden;
     }
 
-    @media (min-width: 860px) {
-      .tutorial-block {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
-    }
+@media (min-width: 860px) {
+  .tutorial-block {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
 
+.tutorial-block > * {
+  min-width: 0;
+}
     .tutorial-copy h3 {
       font-size: clamp(1.3rem, 2.6vw, 1.65rem);
       margin-bottom: 12px;
