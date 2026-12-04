@@ -18,12 +18,19 @@
 <meta property="og:site_name" content="Chatflow">
 <meta property="og:title" content="Chatflow: triagem de pacientes para clínicas de saúde e estética">
 <meta property="og:description" content="Filtre curiosos, colete o procedimento ou especialidade e envie pacientes prontos para agendar no WhatsApp da clínica. 7 dias grátis.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://lpchatflow.pontoagio.com.br/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lpchatflow.pontoagio.com.br/og-image.jpg">
 <meta name="twitter:title" content="Chatflow para Clínicas: 7 dias grátis">
 <meta name="twitter:description" content="Triagem inteligente para clínicas de saúde e estética direto no WhatsApp. Depois, R$ 49,90/mês.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chatflow","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","description":"Sistema de triagem conversacional que organiza o primeiro contato de pacientes e envia para o WhatsApp de clínicas de saúde e estética.","offers":{"@type":"Offer","price":"49.90","priceCurrency":"BRL","description":"7 dias grátis, depois R$ 49,90 por mês."}}
 </script>
+<!-- Medição: ver comentários em index.html. Preencha só se Pixel/GA4 não estiverem no GTM. -->
+<script>window.CF_TRACKING={metaPixelId:'',ga4Id:''};</script>
+<script src="/tracking.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -380,6 +387,8 @@ details p{margin:12px 0 0;color:var(--muted)}
 .ps{border-top:2px solid var(--line);padding:32px 0 56px;color:var(--muted);font-size:1rem}
 .ps strong{color:var(--ink)}
 footer.legal{font-size:.8rem;color:var(--muted);padding-bottom:32px}
+footer.legal a{margin-left:12px;color:var(--muted)}
+.price-anchor{margin:14px 0 0;color:#DCE6FF;font-size:.95rem;line-height:1.5;max-width:34ch}
 </style>
 </head>
 <body>
@@ -497,7 +506,7 @@ footer.legal{font-size:.8rem;color:var(--muted);padding-bottom:32px}
     <h2>Um link. Uma triagem. Um paciente pronto para agendar.</h2>
     <p style="margin-top:16px;color:var(--muted)">O Chatflow faz o primeiro filtro antes do WhatsApp. A recepção só entra quando já sabe o interesse do paciente.</p>
     <div class="steps">
-      <div class="step"><h3>Monte o fluxo conversando</h3><p>Copie nosso prompt, cole em qualquer IA e descreva sua clínica, especialidades ou procedimentos. Ela gera o JSON — cole no Chatflow e publique o link.</p></div>
+      <div class="step"><h3>Monte o fluxo conversando</h3><p>Cole nosso roteiro pronto no ChatGPT ou Gemini (a versão grátis serve) e responda sobre sua clínica e procedimentos. Copie o resultado, cole no Chatflow e publique o link.</p></div>
       <div class="step"><h3>O chatbot faz a triagem</h3><p>Ele identifica especialidade ou tratamento, preferência de horário ou orçamento e organiza as respostas.</p></div>
       <div class="step"><h3>O paciente chega no WhatsApp</h3><p>A recepção recebe o contato já contextualizado, sem repetir perguntas básicas.</p></div>
     </div>
@@ -535,13 +544,15 @@ footer.legal{font-size:.8rem;color:var(--muted);padding-bottom:32px}
       <div>
         <h2>Teste 7 dias grátis.</h2>
         <div class="price-big" style="margin-top:20px">R$ 49,90<small>por mês, depois do teste</small></div>
+        <p class="price-anchor">Menos de R$ 1,70 por dia. Se o Chatflow salvar 1 agendamento por mês que se perderia na fila, ele já se pagou.</p>
       </div>
       <div>
         <ul>
-          <li>Prompt para montar o fluxo da clínica em qualquer IA</li>
+          <li>Roteiro pronto para montar o fluxo da clínica no ChatGPT ou Gemini</li>
           <li>Link exclusivo do chatbot de triagem</li>
           <li>Perguntas adaptadas às suas especialidades ou tratamentos</li>
           <li>Envio do paciente pronto para o WhatsApp da clínica</li>
+          <li>Funciona com o WhatsApp que a clínica já usa, sem trocar de número</li>
           <li>7 dias grátis para testar na operação</li>
         </ul>
         <a class="btn" href="https://buy.stripe.com/14A3cw7w9gbLab07RW93y00" id="cta-oferta">Comece agora</a>
@@ -556,10 +567,13 @@ footer.legal{font-size:.8rem;color:var(--muted);padding-bottom:32px}
   <div class="wrap" style="max-width:780px">
     <h2 style="margin-bottom:24px">Dúvidas comuns de clínicas</h2>
     <details><summary>Preciso pagar para testar na minha clínica?</summary><p>Não. Os 7 primeiros dias são grátis. Depois, a assinatura custa R$ 49,90 por mês.</p></details>
-    <details><summary>Serve para consultório médico, odontologia, estética ou fisioterapia?</summary><p>Sim. Como você define as perguntas e opções por conversa com a IA, o fluxo se adapta a clínicas médicas, odontológicas, estéticas, dermatológicas, de fisioterapia ou multiprofissionais.</p></details>
+    <details><summary>Serve para consultório médico, odontologia, estética ou fisioterapia?</summary><p>Sim. Como você define as perguntas e as opções do chat, o fluxo se adapta a clínicas médicas, odontológicas, estéticas, dermatológicas, de fisioterapia ou multiprofissionais.</p></details>
     <details><summary>Preciso trocar de número ou integrar com prontuário/agenda?</summary><p>Não. O Chatflow funciona com um link que faz a triagem antes e encaminha o paciente já com o resumo para o WhatsApp que a clínica já usa.</p></details>
-    <details><summary>É difícil configurar para várias especialidades ou procedimentos?</summary><p>Não exige programação. Você usa nosso prompt em uma IA, informa os serviços e regras da clínica, recebe o JSON e cola na configuração do Chatflow.</p></details>
-    <details><summary>E se não fizer sentido para a minha clínica?</summary><p>Basta cancelar durante o período de teste de 7 dias e você não paga nada.</p></details>
+    <details><summary>É difícil configurar para várias especialidades ou procedimentos?</summary><p>Não exige programação. Você cola nosso roteiro no ChatGPT ou Gemini, informa os serviços e regras da clínica e cola o resultado no Chatflow. A versão gratuita dessas ferramentas já funciona.</p></details>
+    <details><summary>Corro risco de bloqueio no WhatsApp da clínica?</summary><p>O Chatflow não se conecta ao número da clínica e não envia mensagens por ela. No fim da triagem, o próprio paciente abre a conversa com o resumo pronto. Para o WhatsApp, é uma conversa normal.</p></details>
+    <details><summary>O paciente vai sentir que está falando com um robô?</summary><p>O chat tem visual de WhatsApp, com botões de opção rápidos de tocar, e você escolhe o texto e o tom de cada mensagem. A triagem leva poucos segundos e, no final, quem conversa com o paciente é a recepção.</p></details>
+    <details><summary>Tem suporte para configurar?</summary><p>Tem. Use o botão “Falar com o suporte” no rodapé desta página ou do painel.</p></details>
+    <details><summary>E se não fizer sentido para a minha clínica?</summary><p>Basta cancelar pelo painel durante os 7 dias de teste e você não paga nada.</p></details>
   </div>
 </section>
 
@@ -577,7 +591,7 @@ footer.legal{font-size:.8rem;color:var(--muted);padding-bottom:32px}
 <!-- 15. PS -->
 <div class="wrap">
   <div class="ps"><strong>P.S.</strong> O Chatflow organiza a triagem inicial e envia o paciente direto para o WhatsApp da sua clínica. Teste 7 dias sem pagar nada. <a href="#oferta"><strong>Comece agora.</strong></a></div>
-  <footer class="legal">© Chatflow. Todos os direitos reservados. <a href="https://chatflow.pontoagio.com.br/chat/4RnYpHJjJ9awmNlylcqGzaVFmX2RSuaLIKayjKE6fYSjw4epHTslCSC6iCYij5GSOIZ9Z3eGCWsLFziIk7gUN6tJlyPWxv0Qz580" target="_blank" rel="noopener">Falar com o suporte</a></footer>
+  <footer class="legal">© Chatflow. Todos os direitos reservados.<!-- [PREENCHER] Razão social • CNPJ --> <a href="/privacidade.html">Política de Privacidade</a> <a href="/termos.html">Termos de Uso</a> <a href="https://chatflow.pontoagio.com.br/chat/4RnYpHJjJ9awmNlylcqGzaVFmX2RSuaLIKayjKE6fYSjw4epHTslCSC6iCYij5GSOIZ9Z3eGCWsLFziIk7gUN6tJlyPWxv0Qz580" target="_blank" rel="noopener" data-track="suporte">Falar com o suporte</a></footer>
 </div>
 
 <script>
